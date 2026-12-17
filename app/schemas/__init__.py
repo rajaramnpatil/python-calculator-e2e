@@ -12,6 +12,7 @@ from app.schemas.token import TokenRead
 
 from app.schemas.user import (
     UserCreate,
+    UserEmailLogin,
     UserLogin,
     UserRead
 )
@@ -22,6 +23,7 @@ __all__ = [
     "CalculationRead",
     "TokenRead",
     "UserCreate",
+    "UserEmailLogin",
     "UserLogin",
     "UserRead"
 ]

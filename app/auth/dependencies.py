@@ -165,6 +165,24 @@ def create_user(
     return user
 
 
+def authenticate_user_by_email(
+    db: Session,
+    email: str,
+    password: str
+) -> User | None:
+    """Authenticate a user by email using the existing bcrypt verifier."""
+
+    user = get_user_by_email(db, email)
+
+    if user is None:
+        return None
+
+    if not verify_password(password, user.password_hash):
+        return None
+
+    return user
+
+
 def authenticate_user(
     db: Session,
     username: str,
