@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Create account | Calculator{% endblock %}
+{% block register_current %}aria-current="page"{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', path='/js/register.js').path }}" defer></script>
+{% endblock %}
+{% block content %}
+<h1 id="page-title">Create your account</h1>
+<p class="intro">Register to save and manage your calculations.</p>
+<form id="register-form" action="/register" method="post" novalidate>
+    <div class="field">
+        <label for="username">Username</label>
+        <input id="username" name="username" type="text" autocomplete="username"
+               required minlength="3" maxlength="50" placeholder="Your username">
+    </div>
+    <div class="field">
+        <label for="email">Email address</label>
+        <input id="email" name="email" type="email" autocomplete="email"
+               required maxlength="255" placeholder="you@example.com">
+    </div>
+    <div class="field">
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" autocomplete="new-password"
+               required minlength="8" aria-describedby="password-hint">
+        <p class="hint" id="password-hint">At least 8 characters, no more than 72 UTF-8 bytes.</p>
+    </div>
+    <div class="field">
+        <label for="confirm-password">Confirm password</label>
+        <input id="confirm-password" name="confirm-password" type="password"
+               autocomplete="new-password" required>
+    </div>
+    <div id="form-error" class="notice error" role="alert" hidden></div>
+    <div id="form-success" class="notice success" role="status" hidden></div>
+    <button type="submit" id="submit-button" class="primary-button">Create account</button>
+</form>
+<p class="account-link">Already registered? <a href="/login">Sign in</a></p>
+{% endblock %}

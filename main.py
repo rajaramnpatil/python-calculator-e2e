@@ -2,6 +2,7 @@
 
 import logging
 from contextlib import asynccontextmanager
+from pathlib import Path
 from typing import Annotated
 
 from fastapi import (
@@ -13,6 +14,7 @@ from fastapi import (
 )
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
+from fastapi.staticfiles import StaticFiles
 
 from sqlalchemy import text
 from sqlalchemy.exc import SQLAlchemyError
@@ -25,6 +27,7 @@ from app.config import get_settings
 from app.database import get_engine
 from app.database_init import initialize_database
 from app.routes import calculation_router, user_router
+from app.routes.pages import router as page_router
 
 
 logger = logging.getLogger(__name__)
@@ -70,6 +73,13 @@ app = FastAPI(
     ),
     version="1.0.0",
     lifespan=lifespan
+)
+
+
+app.mount(
+    "/static",
+    StaticFiles(directory=Path(__file__).resolve().parent / "app" / "static"),
+    name="static"
 )
 
 
@@ -136,5 +146,6 @@ def readiness_check(db: DatabaseSession):
     return {"status": "ready"}
 
 # Register application routers
+app.include_router(page_router)
 app.include_router(user_router)
 app.include_router(calculation_router)

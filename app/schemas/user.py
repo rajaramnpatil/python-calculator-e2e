@@ -48,6 +48,23 @@ class UserCreate(BaseSchema):
         return value
 
 
+class UserEmailLogin(BaseSchema):
+    """Email and password credentials for browser-based login."""
+
+    email: EmailStr = Field(max_length=255)
+    password: SecretStr = Field(min_length=1)
+
+    @field_validator("password")
+    @classmethod
+    def validate_password(cls, value: SecretStr) -> SecretStr:
+        """Enforce the existing bcrypt password byte limit."""
+
+        if len(value.get_secret_value().encode("utf-8")) > 72:
+            raise ValueError("Password must not exceed 72 bytes")
+
+        return value
+
+
 class UserRead(BaseSchema):
     """Schema for returning user information."""
 
