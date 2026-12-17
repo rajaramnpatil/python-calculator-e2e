@@ -5,8 +5,8 @@ services:
       context: .
       dockerfile: Dockerfile
     
-    image: python-orm-calculation-web:local
-    container_name: fastapi_calculator_web
+    image: python-orm-calculation-e2e:local
+    container_name: fastapi_calculator_e2e
 
     ports:
       - "127.0.0.1:${WEB_PORT:-8000}:8000"
