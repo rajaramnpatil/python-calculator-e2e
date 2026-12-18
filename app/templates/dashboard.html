@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+{% block title %}My calculations | Calculator{% endblock %}
+{% block dashboard_current %}aria-current="page"{% endblock %}
+{% block card_class %}dashboard-card{% endblock %}
+{% block scripts %}
+<link rel="stylesheet" href="{{ url_for('static', path='/css/dashboard.css').path }}">
+<script src="{{ url_for('static', path='/js/dashboard.js').path }}" defer></script>
+{% endblock %}
+{% block content %}
+<div class="dashboard-heading">
+    <div>
+        <h1 id="page-title">My calculations</h1>
+        <p class="intro">Add calculations and manage your saved history.</p>
+    </div>
+    <div id="dashboard-account" class="dashboard-account" hidden>
+        <span id="dashboard-username"></span>
+        <button id="dashboard-logout" type="button" class="secondary-button">Sign out</button>
+    </div>
+</div>
+
+<section id="dashboard-auth" class="dashboard-auth" aria-live="polite">
+    <p id="session-message">Checking your session…</p>
+    <a href="/login" class="dashboard-link" id="dashboard-login" hidden>Sign in</a>
+</section>
+
+<div id="dashboard-content" hidden>
+    <p id="action-message" class="notice success" role="status" hidden></p>
+    <p id="action-error" class="notice error" role="alert" hidden></p>
+
+    <div class="dashboard-grid">
+        <section class="dashboard-panel" aria-labelledby="form-title">
+            <h2 id="form-title">Add calculation</h2>
+            <form id="calculation-form" novalidate>
+                <div class="field">
+                    <label for="operand-a">First operand</label>
+                    <input id="operand-a" name="a" type="number" step="any" required placeholder="20">
+                </div>
+                <div class="field">
+                    <label for="operand-b">Second operand</label>
+                    <input id="operand-b" name="b" type="number" step="any" required placeholder="5">
+                </div>
+                <div class="field">
+                    <label for="operation">Operation</label>
+                    <select id="operation" name="type" required>
+                        <option value="add">Add (+)</option>
+                        <option value="subtract">Subtract (−)</option>
+                        <option value="multiply">Multiply (×)</option>
+                        <option value="divide">Divide (÷)</option>
+                    </select>
+                </div>
+                <p id="form-error" class="notice error" role="alert" hidden></p>
+                <button id="save-calculation" type="submit" class="primary-button" data-action>Add calculation</button>
+                <button id="cancel-edit" type="button" class="secondary-button cancel-button" data-action hidden>Cancel edit</button>
+            </form>
+            <section id="calculation-details" class="details-panel" aria-labelledby="details-title" hidden>
+                <div class="panel-heading">
+                    <h2 id="details-title">Calculation details</h2>
+                    <button id="close-details" type="button" class="text-button" data-action>Close</button>
+                </div>
+                <dl class="calculation-details">
+                    <dt>ID</dt><dd id="detail-id"></dd>
+                    <dt>First operand</dt><dd id="detail-a"></dd>
+                    <dt>Second operand</dt><dd id="detail-b"></dd>
+                    <dt>Operation</dt><dd id="detail-operation"></dd>
+                    <dt>Result</dt><dd id="detail-result"></dd>
+                    <dt>Created</dt><dd id="detail-created"></dd>
+                </dl>
+            </section>
+        </section>
+
+        <section class="dashboard-panel history-panel" aria-labelledby="history-title">
+            <div class="panel-heading">
+                <h2 id="history-title">Calculation history</h2>
+                <button id="refresh-calculations" type="button" class="secondary-button compact-button" data-action>Refresh</button>
+            </div>
+            <p class="history-count" id="history-count"></p>
+            <p id="empty-history" class="empty-history" hidden>No calculations yet. Add your first calculation using the form.</p>
+            <div class="table-wrap">
+                <table id="calculation-table" hidden>
+                    <thead>
+                        <tr><th scope="col">ID</th><th scope="col">Calculation</th><th scope="col">Result</th><th scope="col">Actions</th></tr>
+                    </thead>
+                    <tbody id="calculation-rows"></tbody>
+                </table>
+            </div>
+            <section id="delete-confirmation" class="delete-confirmation" aria-labelledby="delete-title" hidden>
+                <h3 id="delete-title">Delete calculation?</h3>
+                <p id="delete-message"></p>
+                <div class="delete-actions">
+                    <button id="cancel-delete" type="button" class="secondary-button" data-action>Cancel</button>
+                    <button id="confirm-delete" type="button" class="danger-button" data-action>Confirm delete</button>
+                </div>
+            </section>
+        </section>
+    </div>
+</div>
+{% endblock %}

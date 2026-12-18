@@ -1,4 +1,4 @@
-"""HTML pages for browser-based registration and login."""
+"""HTML pages for authentication and calculation management."""
 
 from pathlib import Path
 
@@ -42,5 +42,16 @@ def login_page(request: Request):
     return templates.TemplateResponse(
         request=request,
         name="login.html",
+        headers=PAGE_HEADERS,
+    )
+
+
+@router.get("/dashboard", response_class=HTMLResponse)
+def calculation_dashboard(request: Request):
+    """Render the dashboard shell; protected data comes from authenticated APIs."""
+
+    return templates.TemplateResponse(
+        request=request,
+        name="dashboard.html",
         headers=PAGE_HEADERS,
     )
