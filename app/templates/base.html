@@ -18,11 +18,12 @@
             <nav aria-label="Account navigation">
                 <a href="/register" {% block register_current %}{% endblock %}>Register</a>
                 <a href="/login" {% block login_current %}{% endblock %}>Sign in</a>
+                <a href="/dashboard" {% block dashboard_current %}{% endblock %}>Calculations</a>
             </nav>
         </div>
     </header>
     <main class="page-main">
-        <section class="auth-card" aria-labelledby="page-title">
+        <section class="{% block card_class %}auth-card{% endblock %}" aria-labelledby="page-title">
             {% block content %}{% endblock %}
             <noscript><p class="notice error">Enable JavaScript to submit this form.</p></noscript>
         </section>
